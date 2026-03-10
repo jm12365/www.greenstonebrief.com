@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenstone Capital Brief · about & author</title>
+    <!-- clean, modern type: Inter (sans) & Söhne-like fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+        /* reset & base — simple, airy, dark but inviting */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0C121C;   /* deep navy/black, soft on eyes */
+            color: #E0E9F2;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 400;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* simpler, cleaner containers */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* headings – still refined but less heavy */
+        h1, h2, h3, .logo-large {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #1A9B74;   /* fresh emerald */
+            padding-left: 1.2rem;
+        }
+
+        /* ----- header & logo (simpler, better balanced) ----- */
+        .site-header {
+            padding: 1.5rem 0 0.8rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(26, 155, 116, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .logo-symbol {
+            width: 42px;
+            height: 42px;
+            border: 1.8px solid #1A9B74;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(26, 155, 116, 0.03);
+        }
+
+        .logo-symbol span {
+            font-size: 2.1rem;
+            font-weight: 500;
+            color: #1A9B74;
+            line-height: 1;
+            transform: translateY(-3px);  /* peak 'A' effect */
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: white;
+        }
+        .logo-text .light {
+            font-weight: 400;
+            color: #b0c7e0;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: #9db4cc;
+            background: rgba(26, 155, 116, 0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #1e3b3a;
+        }
+
+        /* ----- hero – simpler, punchier ----- */
+        .hero {
+            padding: 2rem 0 3rem 0;
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(to right, #ffffff, #c7e3f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #ccddec;
+            margin-bottom: 2rem;
+            border-left: 3px solid #1A9B74;
+            padding-left: 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2.2rem;
+            border-radius: 40px;           /* softer, friendlier */
+            font-weight: 500;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid transparent;
+            display: inline-block;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1A9B74;
+            color: #0C121C;
+            border: 1px solid #1A9B74;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(26,155,116,0.2);
+        }
+        .btn-primary:hover {
+            background: #24b588;
+            border-color: #24b588;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(26,155,116,0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid #3d5e73;
+            color: #ecf3fa;
+            background: rgba(0,0,0,0.2);
+        }
+        .btn-outline:hover {
+            border-color: #1A9B74;
+            color: white;
+            background: rgba(26,155,116,0.1);
+        }
+
+        /* ----- simple 2‑col about / feature grids (very clean) ----- */
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+        .card {
+            background: #121c2a;
+            border-radius: 24px;            /* modern, approachable */
+            padding: 2rem 1.8rem;
+            border: 1px solid #253645;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #1A9B74;
+            background: #162230;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .card p, .card li {
+            color: #c4d4e8;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+        .card li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .card li::before {
+            content: "●";
+            color: #1A9B74;
+            font-size: 0.9rem;
+            position: absolute;
+            left: 0;
+            top: -1px;
+        }
+
+        /* about + author special styling */
+        .author-card {
+            background: #10212e;
+            border-radius: 28px;
+            padding: 2.5rem;
+            border: 1px solid #2d4a5a;
+            margin: 2rem 0 3rem;
+        }
+
+        .author-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .author-image-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #1b3343;
+            border: 3px solid #1A9B74;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #1A9B74;
+            font-weight: 400;
+            flex-shrink: 0;
+        }
+
+        .author-bio {
+            flex: 1;
+        }
+
+        .author-bio h3 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-title {
+            color: #1A9B74;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .author-bio p {
+            margin-bottom: 1.2rem;
+            color: #d0e2f5;
+        }
+
+        .author-contact {
+            margin-top: 1.8rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+        .author-contact a {
+            color: #9dc6e0;
+            text-decoration: none;
+            border-bottom: 1px dotted #1A9B74;
+        }
+        .author-contact a:hover {
+            color: white;
+        }
+
+        /* ----- pill style for structure ----- */
+        .structure-panel {
+            background: #0F1822;
+            border-radius: 28px;
+            padding: 2.5rem;
+            margin: 2rem 0 3rem;
+            border: 1px solid #2a3e4e;
+        }
+
+        .structure-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .structure-item {
+            flex: 1 1 200px;
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border-left: 4px solid #1A9B74;
+        }
+        .structure-item h4 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ----- credibility bar (light, institutional) ----- */
+        .cred-bar {
+            background: #10202e;
+            border-radius: 60px;
+            padding: 1.5rem 2rem;
+            margin: 2.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 1.2rem;
+            border: 1px solid #1b3845;
+        }
+        .cred-item {
+            color: #d3e2f5;
+            font-weight: 500;
+        }
+        .cred-item span {
+            color: #1A9B74;
+            font-weight: 600;
+            margin-right: 0.4rem;
+        }
+
+        /* ----- subscribe (clean, bright callout) ----- */
+        .subscribe-block {
+            background: linear-gradient(145deg, #102231, #0a1622);
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            margin: 3.5rem 0 3rem;
+            border: 1px solid #2d4b5e;
+        }
+
+        .subscribe-block h2 {
+            font-size: 2.2rem;
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+
+        .subscribe-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .subscribe-flex input {
+            flex: 1 1 260px;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #2e4b60;
+            background: #1d2f3f;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        .subscribe-flex input:focus {
+            border-color: #1A9B74;
+            background: #1f3345;
+        }
+        .subscribe-flex .btn-primary {
+            padding: 1rem 2.8rem;
+            border-radius: 50px;
+        }
+
+        /* footer minimal */
+        .footer {
+            padding: 2rem 0;
+            color: #8ba1b8;
+            border-top: 1px solid #1a3340;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header – clean and airy -->
+        <div class="site-header">
+            <div class="logo-wrapper">
+                <div class="logo-symbol"><span>▲</span></div>
+                <div class="logo-text">Greenstone <span class="light">Brief</span></div>
+            </div>
+            <div class="tagline">M&A · Europe · Valuation</div>
+        </div>
+
+        <!-- hero – more eye‑catching gradient headline -->
+        <div class="hero">
+            <h1>Deal‑focused analysis for European finance pros</h1>
+            <p>Independent newsletter analysing European M&A, historic transactions and valuation‑driven ideas — with an Irish perspective.</p>
+            <div class="button-group">
+                <a href="#" class="btn btn-primary">Subscribe</a>
+                <a href="#" class="btn btn-outline">Latest issue</a>
+            </div>
+        </div>
+
+        <!-- about section (original) -->
+        <h2>About the brief</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Coverage</h3>
+                <ul>
+                    <li>European & UK market developments</li>
+                    <li>Recent M&A transactions</li>
+                    <li>Historic deal case studies</li>
+                    <li>DCF‑driven acquisition ideas</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Style</h3>
+                <p>Written as concise investment banking deal notes and research briefs. Analytical, no fluff, built for busy professionals.</p>
+            </div>
+        </div>
+
+        <!-- NEW: about us & author section (personal bio) -->
+        <h2>About us & author</h2>
+        <div class="author-card">
+            <div class="author-flex">
+                <div class="author-image-placeholder">▲</div>
+                <div class="author-bio">
+                    <h3>Conor Gallagher</h3>
+                    <div class="author-title">Founder & editor · former M&A analyst</div>
+                    <p>Conor started his career in the corporate finance team at a Dublin-based boutique, advising on mid-market transactions across Ireland and the UK. He later moved to London, where he spent five years as an associate in an investment banking coverage group, working on deals in the industrials and TMT sectors.</p>
+                    <p>Greenstone Capital Brief grew out of his belief that European deal professionals — especially those based in Ireland — lack a concise, independent source of transaction analysis that blends current events with timeless valuation lessons. Conor holds a Master’s in Finance from Trinity College Dublin and is a CFA charterholder.</p>
+                    <p>He writes every issue himself, drawing on off‑market insights and a network of advisors across Dublin, London and Frankfurt. The goal: to deliver the kind of brief he wished he’d had as a junior banker.</p>
+                    <div class="author-contact">
+                        <a href="#">✉️ conor@greenstonebrief.com</a>
+                        <a href="#">🔗 LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- newsletter structure – simpler, more visual -->
+        <h2>Structure</h2>
+        <div class="structure-panel">
+            <div class="structure-flex">
+                <div class="structure-item"><h4>Market Pulse</h4><p>macro & rates snapshot</p></div>
+                <div class="structure-item"><h4>Recent Deal</h4><p>rationale, multiples, structure</p></div>
+                <div class="structure-item"><h4>Historic</h4><p>lessons from landmarks</p></div>
+                <div class="structure-item"><h4>DCF Idea</h4><p>target & valuation</p></div>
+            </div>
+            <p style="color:#9fbad5; margin-top:2rem;">Published every 2‑3 weeks — consistent, institutional briefs.</p>
+        </div>
+
+        <!-- credibility bar – fast, clean -->
+        <div class="cred-bar">
+            <div class="cred-item"><span>◉</span> M&A analysis</div>
+            <div class="cred-item"><span>◉</span> Corporate strategy</div>
+            <div class="cred-item"><span>◉</span> Valuation & DCF</div>
+            <div class="cred-item"><span>◉</span> European transactions</div>
+        </div>
+
+        <!-- subscribe – big, friendly, simple -->
+        <div class="subscribe-block">
+            <h2>Receive the next issue</h2>
+            <p style="color:#c7deff; max-width:500px;">Get periodic analysis of European deals, valuation insights and strategic transaction ideas. No noise.</p>
+            <div class="subscribe-flex">
+                <input type="email" placeholder="your.email@address.com">
+                <button class="btn btn-primary">Subscribe</button>
+            </div>
+            <p style="color:#608aa3; font-size:0.8rem; margin-top:1.2rem;">One click unsubscribe · we respect your inbox</p>
+        </div>
+
+        <!-- footer -->
+        <div class="footer">
+            <span>© Greenstone Capital Brief — independent research</span>
+            <span style="color:#1A9B74;">▲ Dublin · London · EU</span>
+        </div>
+    </div>
+    <!-- (no scripts – pure, fast, simple) -->
+</body>
+</html>
